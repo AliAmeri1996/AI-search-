@@ -1,0 +1,35 @@
+A*(start_state):
+
+    OPEN ← priority queue ordered by f(n)
+    CLOSED ← empty set
+
+    g(start_state) ← 0
+    h(start_state) ← heuristic(start_state)
+    f(start_state) ← g + h
+
+    insert start_state into OPEN
+
+    while OPEN is not empty:
+
+        n ← state in OPEN with smallest f(n)
+        remove n from OPEN
+
+        if n is a goal state:
+            return n (optimal tour found)
+
+        add n to CLOSED
+
+        for each successor s of n:
+            if s in CLOSED:
+                continue
+
+            g(s) ← g(n) + cost(n → s)
+            h(s) ← heuristic(s)
+            f(s) ← g(s) + h(s)
+
+            if s not in OPEN:
+                insert s into OPEN
+            else if g(s) is better than previous g(s):
+                update s in OPEN with new g, h, f
+
+    return failure
